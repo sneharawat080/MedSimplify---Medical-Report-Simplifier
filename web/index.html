@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c4c52"><title>MedSimplify — Understand your lab report</title>
+<meta name="description" content="A private, browser-based medical report reading prototype. Review extracted results against ranges printed on the original report.">
+<meta property="og:title" content="MedSimplify — Understand your lab report"><meta property="og:description" content="Explore an interactive report literacy prototype with synthetic results.">
+<link rel="stylesheet" href="./styles.css"></head>
+<body><header class="topbar"><a class="brand" href="#"><span class="mark" aria-hidden="true">+</span><span>Med<span>Simplify</span></span></a><div class="topright"><span class="privacy"><i></i> Browser-only processing</span><a href="https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/" rel="noopener noreferrer" target="_blank">Lab results guide ↗</a></div></header>
+<main>
+<section class="hero">
+ <div class="intro"><p class="kicker">REPORT LITERACY WORKSPACE</p><h1>Medical reports,<br><em>made clearer.</em></h1><p>Turn lab report text into a structured, readable view. See the original values, the ranges on your report, and questions to bring to your healthcare professional.</p><button class="primary" id="hero-sample">Explore a sample report <span>→</span></button><div class="quiet">No sign-up · No upload to a server</div></div>
+ <div class="hero-illustration" aria-label="Illustration of a structured report"><div class="paper"><div class="paperhead"><div class="papericon">+</div><div><b>Laboratory report</b><small>Example · Synthetic data</small></div></div><div class="line"></div><div class="paperrow"><span>Hemoglobin</span><b>13.4 <small>g/dL</small></b><i class="mini-dot"></i></div><div class="paperrow"><span>Platelets</span><b>260 <small>×10³/µL</small></b><i class="mini-dot"></i></div><div class="paperrow"><span>Glucose</span><b>108 <small>mg/dL</small></b><i class="mini-dot amber"></i></div><div class="paperfooter"><span class="tinyshield">✓</span> Source values preserved</div></div><div class="float-card"><span class="float-icon">≋</span><div><b>Original → organized</b><small>Review before sharing</small></div></div></div>
+</section>
+<div class="apphead" id="workspace"><div><h2>Report workspace</h2><p>Import a report or paste text, verify the extracted rows, then review.</p></div><span class="demo-pill">Educational prototype</span></div>
+<section class="notice"><span class="notice-icon">i</span><div><b>Not a diagnosis or medical advice.</b> Results are compared only with ranges explicitly printed in the report. Reference-range status is not an assessment of health or urgency. Confirm every extracted value and talk with a healthcare professional.</div></section>
+<section class="workgrid">
+ <div class="panel inputpanel"><div class="panelheader"><span class="number">1</span><div><h3>Import and review</h3><p>PDF with selectable text or TXT, up to 10 MB.</p></div></div>
+ <label class="dropzone" id="drop" for="file" tabindex="0" role="button" aria-label="Choose report file"><span class="upload-icon">↑</span><b>Choose a report</b><span>or drop a file here</span><small>PDF (text-based) or TXT</small></label><input id="file" type="file" accept=".pdf,.txt,application/pdf,text/plain" hidden>
+ <div class="fileinfo" id="fileinfo" role="status" hidden></div><div id="error" class="error" role="alert" hidden></div>
+ <div class="textheader"><label for="report">Review extracted or pasted text</label><button class="textbtn" id="load-sample">Use sample</button></div>
+ <textarea id="report" maxlength="100000" placeholder="Paste a line such as:&#10;Hemoglobin | 13.4 | g/dL | 12.0–15.5"></textarea><div class="hint">Best format: test | value | unit | report's reference range. You can edit text before analyzing.</div><div class="buttons"><button id="analyze" class="primary">Organize report →</button><button id="clear" class="secondary">Clear</button></div></div>
+ <div class="panel outputpanel"><div class="panelheader"><span class="number">2</span><div><h3>Review the structured results</h3><p>Compare against the original report.</p></div></div>
+ <div id="results" aria-live="polite"><div class="empty"><span class="empty-icon">≡</span><h4>Your results will appear here</h4><p>Start with the sample to see the complete workflow, or import a supported file.</p><button id="empty-sample" class="secondary">Try sample report</button></div></div>
+ </div>
+</section>
+<section class="details" id="details" hidden>
+<div class="sectionhead"><h2>Understand the report</h2><div><button id="export" class="secondary">Download review notes</button></div></div>
+<div class="detailgrid"><div class="panel"><h3>What these tests measure</h3><p class="muted">Basic descriptions, not interpretations of your health.</p><div id="glossary"></div></div><div class="panel"><h3>Prepare for a conversation</h3><p class="muted">Questions you may want to ask a healthcare professional.</p><ul class="questions" id="questions"></ul><h3 class="nexthead">Extraction review</h3><p class="muted">These lines were not converted into result rows. Check them against the original report.</p><pre id="unmatched"></pre></div></div>
+</section>
+<section class="privacy-section"><span class="privacy-mark">✓</span><div><h2>Private by design</h2><p>This demo reads report text in your browser and does not send or save the report on a server. Data is kept in page memory until you clear or reload it. Downloaded notes remain on your device. Use the synthetic sample for portfolio demonstrations.</p></div></section>
+</main>
+<footer><span>MedSimplify · Product prototype by Sneha Rawat</span><span>Information only. Not clinically validated. <a href="https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/" target="_blank" rel="noopener noreferrer">Learn about reference ranges ↗</a></span></footer>
+<script type="module" src="./app.js"></script></body></html>
